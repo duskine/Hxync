@@ -19,7 +19,7 @@ qt_add_executable(hxync
 
 qt_add_qml_module(hxync
     URI Hxync
-    VERSION 1.0
+    VERSION 0.1
     QML_FILES
         qml/Main.qml
 )
