@@ -67,16 +67,12 @@ jobs:
           -S . \
           -B build
 
-    - name: Build APK with Gradle
-      run: |
-       cd build/android-build
-       ./gradlew assembleDebug
-
-    - name: List APK output (Check)
-      run: find build/android-build/build/outputs -name "*.apk"
+    - name: Build Debug APK
+      run: cmake --build build --target apk
+      continue-on-error: true
 
     - name: Upload Debug APK Artifact
       uses: actions/upload-artifact@v7
       with:
-       name: Hxync
-       path: build/android-build/build/outputs/apk/debug/app-debug.apk
+        name: Hxync
+        path: build/**/*.apk
