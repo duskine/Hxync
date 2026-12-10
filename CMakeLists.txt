@@ -9,7 +9,6 @@ find_package(Qt6 REQUIRED COMPONENTS Core Quick Gui)
 
 qt_standard_project_setup()
 
-# Suppress Qt6 CMake policy warnings
 qt_policy(SET QTP0001 NEW)
 qt_policy(SET QTP0002 NEW)
 qt_policy(SET QTP0004 NEW)
@@ -18,18 +17,22 @@ qt_add_executable(hxync
     src/main.cpp
 )
 
-# Link the required Qt modules
+qt_add_qml_module(hxync
+    URI Hxync
+    VERSION 1.0
+    QML_FILES
+        qml/Main.qml
+)
+
 target_link_libraries(hxync PRIVATE
     Qt6::Core
     Qt6::Quick
     Qt6::Gui
 )
 
-# Point to your custom Android template
 set_property(TARGET hxync PROPERTY
     QT_ANDROID_PACKAGE_SOURCE_DIR
     "${CMAKE_CURRENT_SOURCE_DIR}/android"
 )
 
-# Set the Android package name
 set_property(TARGET hxync PROPERTY QT_ANDROID_PACKAGE_NAME "org.hxync")
