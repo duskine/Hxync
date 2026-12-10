@@ -72,7 +72,7 @@ jobs:
       continue-on-error: true
 
     - name: Upload Debug APK Artifact
-      uses: actions/upload-artifact@v7.0.2
+      uses: actions/upload-artifact@v7
       with:
-        name: Hxync
-        path: build/android-build/build/outputs/apk/debug/Hxync-debug.apk
+       name: Hxync
+       path: build/android-build/build/outputs/apk/debug/hxync-0.0.1-arm-v8a.apk
