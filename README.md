@@ -89,9 +89,9 @@ The Vulkan graphics backend is the primary target, with OpenGL ES as a fallback.
 
 Hxync is a derivative work of the following projects:
 
-· cool-retro-term by Filippo Scognamiglio — the original CRT terminal emulator
-· qmltermwidget — the Qt QML terminal widget derived from Konsole
-· Konsole — the KDE terminal emulator that qmltermwidget descends from
+- cool-retro-term by Filippo Scognamiglio — the original CRT terminal emulator
+- qmltermwidget — the Qt QML terminal widget derived from Konsole
+- Konsole — the KDE terminal emulator that qmltermwidget descends from
 
 The original CRT shader effects, themes, and terminal behavior come from cool-retro-term and are used here under the terms of the GPL.
 
