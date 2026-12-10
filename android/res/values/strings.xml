@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Hxync</string>
-    <string name="use_local_qt_libs">1</string>
-    <string name="bundle_local_qt_libs">1</string>
 </resources>
