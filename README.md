@@ -51,15 +51,15 @@ Hxync is built entirely in CI using GitHub Actions. There is no local PC build p
 - Qt 6.12 or later (Android kit)
 - Android SDK with platform 36 and build-tools 36
 - Android NDK 27.2.12479018 or later
-·  JDK 21
-· Rust stable with Android targets (for the fake-root layer)
-· cargo-ndk
+-  JDK 21
+- Rust stable with Android targets (for the fake-root layer)
+- cargo-ndk
 
-CI
+## CI
 
 Push to main or trigger the workflow manually via workflow_dispatch. The resulting debug APK is uploaded as a build artifact named Hxync-Debug-APK.
 
-Submodules
+## Submodules
 
 The qmltermwidget submodule points to this project's fork at duskine/Hxync-qmltermwidget. Clone with submodules:
 
@@ -74,18 +74,18 @@ git submodule sync --recursive
 git submodule update --init --recursive --remote
 ```
 
-Architecture
+## Architecture
 
-Component Role
-Qt 6 QML User interface and CRT shader effects
-qmltermwidget Terminal rendering and text buffer
-Rust fake-root layer Unprivileged execution of a Linux userland without proot
-Kotlin MainActivity Android integration: session service, notifications, intents
-GitHub Actions Build, cross-compile, and APK packaging
+| Component | Role |
+| Qt 6 QML | User interface and CRT shader effects |
+| qmltermwidget | Terminal rendering and text buffer |
+| Rust fake-root layer | Unprivileged execution of a Linux userland without proot |
+| Kotlin MainActivity | Android integration: session service, notifications, intents |
+| GitHub Actions | Build, cross-compile, and APK packaging |
 
 The Vulkan graphics backend is the primary target, with OpenGL ES as a fallback. Both are provided by Qt's QRhi layer.
 
-Credits
+## Credits
 
 Hxync is a derivative work of the following projects:
 
@@ -95,7 +95,7 @@ Hxync is a derivative work of the following projects:
 
 The original CRT shader effects, themes, and terminal behavior come from cool-retro-term and are used here under the terms of the GPL.
 
-License
+## License
 
 Hxync is distributed under the GNU General Public License, version 2.0 or later (GPL-2.0-or-later), inherited from cool-retro-term and qmltermwidget. See LICENSE for the full text.
 
