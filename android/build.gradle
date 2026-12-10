@@ -59,9 +59,3 @@ android {
         ndk.abiFilters = qtTargetAbiList.split(",")
     }
 }
-
-applicationVariants.all { variant ->
-    variant.outputs.all { output ->
-        outputFileName = "hxync-0.0.1-arm-v8a.apk"
-    }
-}
