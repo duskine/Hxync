@@ -42,6 +42,7 @@ jobs:
       run: cargo install cargo-ndk --version 4.1.2
 
     - name: Build Rust fake-root layer
+      working-directory: rust
       run: |
         cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -t x86 build --release
 
