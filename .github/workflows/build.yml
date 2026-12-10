@@ -71,8 +71,20 @@ jobs:
       run: cmake --build build --target apk
       continue-on-error: true
 
+    - name: Find and Rename APK
+      run: |
+       # 1. Create a safe directory outside the build folder
+       mkdir -p final_apk
+
+       # 2. Find the generated APK, move it, and rename it in one go
+       find build -type f -name "*.apk" -exec mv {} final_apk/hxync-0.0.1-arm-v8a.apk \;
+       
+       # 3. Print the file size to the logs to verify it exists
+       ls -lh final_apk/
+
     - name: Upload Debug APK Artifact
       uses: actions/upload-artifact@v7
       with:
        name: Hxync
-       path: build/android-build/build/outputs/apk/debug/hxync-0.0.1-arm-v8a.apk
+       # 4. Upload the safely renamed file
+       path: final_apk/hxync-0.0.1-arm-v8a.apk
