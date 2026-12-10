@@ -24,11 +24,10 @@ dependencies {
 
 android {
     namespace androidPackageName
-    compileSdkVersion androidCompileSdkVersion.toInteger()
+    compileSdk 36
     buildToolsVersion androidBuildToolsVersion
     ndkVersion androidNdkVersion
 
-    // Enable extraction of native libraries (required for Qt)
     packagingOptions.jniLibs.useLegacyPackaging true
 
     sourceSets {
