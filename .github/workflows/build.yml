@@ -70,6 +70,12 @@ jobs:
     - name: Build Debug APK
       run: cmake --build build --target apk
 
+    - name: Clean workspace
+      run: |
+       rm -rf build
+       rm -rf ~/.gradle/caches
+       rm -rf ~/.gradle/wrapper
+
     - name: Upload Debug APK Artifact
       uses: actions/upload-artifact@v7
       with:
