@@ -1,30 +1,101 @@
-# cool-retro-term
+Hxync
 
-|> Default Amber|C:\ IBM DOS|$ Default Green|
-|---|---|---|
-|![Default Amber Cool Retro Term](https://user-images.githubusercontent.com/121322/32070717-16708784-ba42-11e7-8572-a8fcc10d7f7d.gif)|![IBM DOS](https://user-images.githubusercontent.com/121322/32070716-16567e5c-ba42-11e7-9e64-ba96dfe9b64d.gif)|![Default Green Cool Retro Term](https://user-images.githubusercontent.com/121322/32070715-163a1c94-ba42-11e7-80bb-41fbf10fc634.gif)|
+A port of cool-retro-term to Android. Hxync keeps the CRT aesthetic — scanlines, phosphor glow, screen curvature — and brings it to a real local Linux terminal on unrooted Android devices.
 
-## Description
-cool-retro-term is a terminal emulator which mimics the look and feel of the old cathode tube screens.
-It has been designed to be eye-candy, customizable, and reasonably lightweight.
+Default Amber IBM DOS Default Green
+https://user-images.githubusercontent.com/121322/32070717-16708784-ba42-11e7-8572-a8fcc10d7f7d.gif https://user-images.githubusercontent.com/121322/32070716-16567e5c-ba42-11e7-9e64-ba96dfe9b64d.gif https://user-images.githubusercontent.com/121322/32070715-163a1c94-ba42-11e7-80bb-41fbf10fc634.gif
 
-It uses the QML port of qtermwidget (Konsole): https://github.com/Swordfish90/qmltermwidget.
+Status
 
-This terminal emulator works under Linux and macOS and requires Qt6.
+Hxync is in early development. The CI pipeline that builds the APK is being established; the terminal backend and CRT UI integration are not yet functional. There are no usable releases at this time. This README will be updated as milestones are reached.
 
-Settings such as colors, fonts, and effects can be accessed via context menu.
+Description
 
-## Screenshots
-![Image](<https://i.imgur.com/TNumkDn.png>)
-![Image](<https://i.imgur.com/hfjWOM4.png>)
-![Image](<https://i.imgur.com/GYRDPzJ.jpg>)
+Hxync is a terminal emulator for Android that reproduces the look and feel of cathode-ray tube displays. It is a port of cool-retro-term, adapted for touch-first use and for Android's process model.
 
-## Install
+The terminal engine is a Qt6 QML port of Konsole's terminal widget, qmltermwidget, maintained in this project as a submodule.
 
-If you want to get a hold of the latest version, just go to the Releases page and grab the latest AppImage (Linux) or dmg (macOS).
+Hxync runs a real local Linux userland on unrooted Android devices. Privileged operations are emulated through a Rust-based fake-root layer rather than proot or libfakeroot.so. This layer is under active development and is the main technical risk of the project.
 
-Alternatively, most distributions such as Ubuntu, Fedora or Arch already package cool-retro-term in their official repositories.
+Planned Features
 
-## Building
+· Local Linux shell on unrooted Android devices
+· Custom on-screen keyboard with Ctrl, Esc, Tab, arrows, and function keys
+· Long-press text selection and system clipboard integration
+· CRT effects with three graphics profiles: Full CRT, Lite CRT, and Performance
+· Session persistence with a Termux-style foreground notification
+· Pinch-to-zoom font scaling
+· Theme support: built-in cool-retro-term profiles plus custom themes
+· Clickable URL detection in terminal output
+· Configuration at ~/.config/hxync
 
-Check out the wiki and follow the instructions on how to build it on [Linux](https://github.com/Swordfish90/cool-retro-term/wiki/Build-Instructions-(Linux)) and [macOS](https://github.com/Swordfish90/cool-retro-term/wiki/Build-Instructions-(macOS)).
+Requirements
+
+· Android 9 (API 28) or later
+· arm64-v8a, armeabi-v7a, x86_64, or x86 device
+· No root required
+
+Install
+
+Hxync is not yet available for installation. Once the first builds are stable, sideload APKs will be published on the Releases page.
+
+F-Droid publication is planned after the project is stable. Because F-Droid does not accept prebuilt Qt binaries, the F-Droid recipe requires building Qt from source on their infrastructure, which will be addressed after the GitHub Releases workflow is settled.
+
+Building
+
+Hxync is built entirely in CI using GitHub Actions. There is no local PC build path. The workflow installs the Android SDK and NDK, JDK 21, Rust with Android targets, and a prebuilt Qt 6 Android kit, then compiles and packages the APK.
+
+Requirements
+
+· Qt 6.12 or later (Android kit)
+· Android SDK with platform 36 and build-tools 36
+· Android NDK 27.2.12479018 or later
+· JDK 21
+· Rust stable with Android targets (for the fake-root layer)
+· cargo-ndk
+
+CI
+
+Push to main or trigger the workflow manually via workflow_dispatch. The resulting debug APK is uploaded as a build artifact named Hxync-Debug-APK.
+
+Submodules
+
+The qmltermwidget submodule points to this project's fork at duskine/Hxync-qmltermwidget. Clone with submodules:
+
+```bash
+git clone --recursive https://github.com/duskine/Hxync.git
+```
+
+Or, in an existing checkout:
+
+```bash
+git submodule sync --recursive
+git submodule update --init --recursive --remote
+```
+
+Architecture
+
+Component Role
+Qt 6 QML User interface and CRT shader effects
+qmltermwidget Terminal rendering and text buffer
+Rust fake-root layer Unprivileged execution of a Linux userland without proot
+Kotlin MainActivity Android integration: session service, notifications, intents
+GitHub Actions Build, cross-compile, and APK packaging
+
+The Vulkan graphics backend is the primary target, with OpenGL ES as a fallback. Both are provided by Qt's QRhi layer.
+
+Credits
+
+Hxync is a derivative work of the following projects:
+
+· cool-retro-term by Filippo Scognamiglio — the original CRT terminal emulator
+· qmltermwidget — the Qt QML terminal widget derived from Konsole
+· Konsole — the KDE terminal emulator that qmltermwidget descends from
+
+The original CRT shader effects, themes, and terminal behavior come from cool-retro-term and are used here under the terms of the GPL.
+
+License
+
+Hxync is distributed under the GNU General Public License, version 2.0 or later (GPL-2.0-or-later), inherited from cool-retro-term and qmltermwidget. See LICENSE for the full text.
+
+As required by the GPL, the complete corresponding source for every distributed binary is available in this repository.
