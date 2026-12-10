@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hxync</string>
+    <!-- Qt requires this array to be present, even if empty -->
+    <array name="qt_libs"/>
+</resources>
