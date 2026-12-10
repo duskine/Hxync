@@ -5,9 +5,9 @@
     android:versionCode="-- %%INSERT_VERSION_CODE%% --"
     android:versionName="-- %%INSERT_VERSION_NAME%% --">
 
-    <!-- Foreground service for keeping the terminal session alive -->
+    <!-- Required for keeping the terminal session alive in the background -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <!-- Notification permission (Android 13+) -->
+    <!-- Required for Android 13+ to show the persistent terminal notification -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <supports-screens
@@ -22,6 +22,7 @@
         android:hardwareAccelerated="true"
         android:label="Hxync"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="false"
         android:theme="@style/AppTheme">
 
@@ -38,6 +39,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Qt deployment placeholders -->
             <meta-data android:name="android.app.lib_name"
                 android:value="-- %%INSERT_APP_LIB_NAME%% --" />
             <meta-data android:name="android.app.arguments"
