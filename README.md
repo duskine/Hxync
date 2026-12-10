@@ -1,16 +1,16 @@
 # Hxync
 
-A port of cool-retro-term to Android. Hxync keeps the CRT aesthetic — scanlines, phosphor glow, screen curvature — and brings it to a real local Linux terminal on unrooted Android devices.
+A port of [cool-retro-term](https://github.com/swordfish90/cool-retro-term) to Android. Hxync keeps the CRT aesthetic — scanlines, phosphor glow, screen curvature — and brings it to a real local Linux terminal on unrooted Android devices.
 
 |> Default Amber|C:\ IBM DOS|$ Default Green|
 |---|---|---|
 |![Default Amber Cool Retro Term](https://user-images.githubusercontent.com/121322/32070717-16708784-ba42-11e7-8572-a8fcc10d7f7d.gif)|![IBM DOS](https://user-images.githubusercontent.com/121322/32070716-16567e5c-ba42-11e7-9e64-ba96dfe9b64d.gif)|![Default Green Cool Retro Term](https://user-images.githubusercontent.com/121322/32070715-163a1c94-ba42-11e7-80bb-41fbf10fc634.gif)|
 
-Status
+## Status
 
-Hxync is in early development. The CI pipeline that builds the APK is being established; the terminal backend and CRT UI integration are not yet functional. There are no usable releases at this time. This README will be updated as milestones are reached.
+Hxync is in ***early development***. The CI pipeline that builds the APK is being established; the terminal backend and CRT UI integration are not yet functional. There are no usable releases at this time. This README will be updated as milestones are reached.
 
-Description
+## Description
 
 Hxync is a terminal emulator for Android that reproduces the look and feel of cathode-ray tube displays. It is a port of cool-retro-term, adapted for touch-first use and for Android's process model.
 
@@ -18,40 +18,40 @@ The terminal engine is a Qt6 QML port of Konsole's terminal widget, qmltermwidge
 
 Hxync runs a real local Linux userland on unrooted Android devices. Privileged operations are emulated through a Rust-based fake-root layer rather than proot or libfakeroot.so. This layer is under active development and is the main technical risk of the project.
 
-Planned Features
+## Planned Features
 
-· Local Linux shell on unrooted Android devices
-· Custom on-screen keyboard with Ctrl, Esc, Tab, arrows, and function keys
-· Long-press text selection and system clipboard integration
-· CRT effects with three graphics profiles: Full CRT, Lite CRT, and Performance
-· Session persistence with a Termux-style foreground notification
-· Pinch-to-zoom font scaling
-· Theme support: built-in cool-retro-term profiles plus custom themes
-· Clickable URL detection in terminal output
-· Configuration at ~/.config/hxync
+- Local Linux shell on unrooted Android devices
+- Custom on-screen keyboard with Ctrl, Esc, Tab, arrows, and function keys
+- Long-press text selection and system clipboard integration
+- CRT effects with three graphics profiles: Full CRT, Lite CRT, and Performance
+- Session persistence with a Termux-style foreground notification
+- Pinch-to-zoom font scaling
+- Theme support: built-in cool-retro-term profiles plus custom themes
+- Clickable URL detection in terminal output
+- Configuration at ~/.config/hxync.conf
 
-Requirements
+## Requirements
 
-· Android 9 (API 28) or later
-· arm64-v8a, armeabi-v7a, x86_64, or x86 device
-· No root required
+- Android 9 (API 28) or later
+- arm64-v8a, armeabi-v7a, x86_64, or x86 device
+- No root required
 
-Install
+## Install
 
 Hxync is not yet available for installation. Once the first builds are stable, sideload APKs will be published on the Releases page.
 
 F-Droid publication is planned after the project is stable. Because F-Droid does not accept prebuilt Qt binaries, the F-Droid recipe requires building Qt from source on their infrastructure, which will be addressed after the GitHub Releases workflow is settled.
 
-Building
+## Building
 
 Hxync is built entirely in CI using GitHub Actions. There is no local PC build path. The workflow installs the Android SDK and NDK, JDK 21, Rust with Android targets, and a prebuilt Qt 6 Android kit, then compiles and packages the APK.
 
-Requirements
+## Requirements
 
-· Qt 6.12 or later (Android kit)
-· Android SDK with platform 36 and build-tools 36
-· Android NDK 27.2.12479018 or later
-· JDK 21
+- Qt 6.12 or later (Android kit)
+- Android SDK with platform 36 and build-tools 36
+- Android NDK 27.2.12479018 or later
+·  JDK 21
 · Rust stable with Android targets (for the fake-root layer)
 · cargo-ndk
 
