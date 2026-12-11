@@ -1,7 +1,7 @@
 buildscript {
     repositories {
         google()
-        maven { url "https://googleapis.com" }
+        mavenCentral()
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.6.0'
@@ -11,7 +11,7 @@ buildscript {
 
 repositories {
     google()
-    maven { url "https://googleapis.com" }
+    mavenCentral()
 }
 
 apply plugin: qtGradlePluginType
