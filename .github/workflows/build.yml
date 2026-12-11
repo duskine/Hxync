@@ -36,7 +36,7 @@ jobs:
       uses: dtolnay/rust-toolchain@master
       with:
         toolchain: stable
-        targets: aarch64-linux-android, armv7-linux-androideabi, i686-linux-android, x86_64-linux-android
+        targets: aarch64-linux-android
 
     - name: Install cargo-ndk
       run: cargo install cargo-ndk --version 4.1.2
@@ -44,7 +44,7 @@ jobs:
     - name: Build Rust fake-root layer
       working-directory: rust
       run: |
-        cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -t x86 build --release
+        cargo ndk -t arm64-v8a build --release
 
     - name: Install Qt (Android)
       uses: jurplel/install-qt-action@v4.5.0
@@ -58,7 +58,7 @@ jobs:
     - name: Configure CMake (Debug)
       run: |
         qt-cmake \
-          -DCMAKE_TOOLCHAIN_FILE=${{ env.QT_ROOT_DIR }}/lib/cmake/Qt6/qt.toolchain.cmake \
+          -GNinja \
           -DANDROID_ABI=arm64-v8a \
           -DANDROID_PLATFORM=android-28 \
           -DCMAKE_BUILD_TYPE=Debug \
@@ -67,15 +67,8 @@ jobs:
           -S . \
           -B build
 
-    - name: Prepare APK Dependencies (Workaround for QTBUG-133810)
-      run: cmake --build build --target qt_internal_android_arm64-v8a_hxync_copy_apk_dependencies
-      continue-on-error: true
-
-    - name: Generate APK via Gradle
-      run: |
-        cd build/android-build
-        chmod +x gradlew
-        ./gradlew assembleDebug
+    - name: Build Binary and Generate APK
+      run: cmake --build build --target apk
 
     - name: Find and Rename APK
       run: |
