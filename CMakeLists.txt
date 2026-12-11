@@ -33,9 +33,6 @@ target_link_libraries(hxync PRIVATE
 
 if(TARGET Qt6::5Compat)
     target_link_libraries(hxync PRIVATE Qt6::5Compat)
-    message(STATUS "Qt6::5Compat found, linking graphical effects")
-else()
-    message(WARNING "Qt6::5Compat NOT found. CRT effects will not work at runtime. Add 'qt5compat' to install-qt-action modules.")
 endif()
 
 set_property(TARGET hxync PROPERTY
@@ -51,4 +48,12 @@ if(ANDROID)
         "${CMAKE_CURRENT_SOURCE_DIR}/qmltermwidget/src"
         "${CMAKE_CURRENT_SOURCE_DIR}/cool-retro-term/qml"
     )
+
+    set_property(TARGET hxync PROPERTY
+        QT_ANDROID_EXTRA_LIBS
+        "${CMAKE_CURRENT_SOURCE_DIR}/rust/target/aarch64-linux-android/release/libhxync_rust.so"
+    )
+
+    set_property(TARGET hxync PROPERTY QT_ANDROID_MIN_SDK_VERSION "26")
+    set_property(TARGET hxync PROPERTY QT_ANDROID_TARGET_SDK_VERSION "35")
 endif()
