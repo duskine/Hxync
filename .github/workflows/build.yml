@@ -67,24 +67,24 @@ jobs:
           -S . \
           -B build
 
-    - name: Build Debug APK
+    - name: Build Debug APK (Qt Deployment Setup)
       run: cmake --build build --target apk
       continue-on-error: true
 
+    - name: Generate APK via Gradle Directly
+      run: |
+        cd build/android-build
+        chmod +x gradlew
+        ./gradlew assembleDebug
+
     - name: Find and Rename APK
       run: |
-       # 1. Create a safe directory outside the build folder
-       mkdir -p final_apk
-
-       # 2. Find the generated APK, move it, and rename it in one go
-       find build -type f -name "*.apk" -exec mv {} final_apk/hxync-0.0.1-arm-v8a.apk \;
-       
-       # 3. Print the file size to the logs to verify it exists
-       ls -lh final_apk/
+        mkdir -p final_apk
+        find build -type f -name "*.apk" -exec mv {} final_apk/hxync-0.0.1-arm-v8a.apk \;
+        ls -lh final_apk/
 
     - name: Upload Debug APK Artifact
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@v7.0.2
       with:
-       name: Hxync
-       # 4. Upload the safely renamed file
-       path: final_apk/hxync-0.0.1-arm-v8a.apk
+        name: Hxync
+        path: final_apk/hxync-0.0.1-arm-v8a.apk
