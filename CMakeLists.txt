@@ -49,9 +49,13 @@ if(ANDROID)
         "${CMAKE_CURRENT_SOURCE_DIR}/cool-retro-term/qml"
     )
 
+    set(HXYNC_RUST_LIB "${CMAKE_CURRENT_SOURCE_DIR}/rust/target/aarch64-linux-android/release/libhxync_core.so")
+
+    target_link_libraries(hxync PRIVATE "${HXYNC_RUST_LIB}")
+
     set_property(TARGET hxync PROPERTY
         QT_ANDROID_EXTRA_LIBS
-        "${CMAKE_CURRENT_SOURCE_DIR}/rust/target/aarch64-linux-android/release/libhxync_rust.so"
+        "${HXYNC_RUST_LIB}"
     )
 
     set_property(TARGET hxync PROPERTY QT_ANDROID_MIN_SDK_VERSION "26")
