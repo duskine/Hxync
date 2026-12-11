@@ -58,4 +58,10 @@ android {
         targetSdkVersion qtTargetSdkVersion.toInteger()
         ndk.abiFilters = qtTargetAbiList.split(",")
     }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "android-build-${variant.name}.apk"
+        }
+    }
 }
