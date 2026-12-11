@@ -86,15 +86,17 @@ jobs:
         mkdir -p ~/.gradle/init.d
         cat << 'EOF' > ~/.gradle/init.d/maven-mirror.gradle
         def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2/"
-        
+
         def addMirror = { RepositoryHandler repos ->
-            def central = repos.filterIsInstance<MavenArtifactRepository>().filter {
-                it.url.host == "repo.maven.apache.org" || it.url.host == "repo1.maven.org"
+            repos.all { ArtifactRepository repo ->
+                if (repo instanceof MavenArtifactRepository) {
+                    def url = repo.url.toString()
+                    if (url.contains("repo.maven.apache.org") || url.contains("repo1.maven.org")) {
+                        repos.remove(repo)
+                    }
+                }
             }
-            if (repos.find { it instanceof MavenArtifactRepository && it.url.toString() == mirrorUrl } == null) {
-                repos.maven { url = mirrorUrl; name = "GoogleMavenCentralMirror" }
-            }
-            repos.removeAll(central)
+            repos.maven { url = mirrorUrl; name = "GoogleMavenCentralMirror" }
         }
 
         settingsEvaluated { settings ->
