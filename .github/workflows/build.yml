@@ -71,7 +71,46 @@ jobs:
       run: cmake --build build --target apk
       continue-on-error: true
 
+    - name: Cache Gradle packages
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+        restore-keys: |
+          ${{ runner.os }}-gradle-
+
+    - name: Configure Gradle Mirror
+      run: |
+        mkdir -p ~/.gradle/init.d
+        cat << 'EOF' > ~/.gradle/init.d/maven-mirror.gradle
+        def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2/"
+        
+        def addMirror = { RepositoryHandler repos ->
+            def central = repos.filterIsInstance<MavenArtifactRepository>().filter {
+                it.url.host == "repo.maven.apache.org" || it.url.host == "repo1.maven.org"
+            }
+            if (repos.find { it instanceof MavenArtifactRepository && it.url.toString() == mirrorUrl } == null) {
+                repos.maven { url = mirrorUrl; name = "GoogleMavenCentralMirror" }
+            }
+            repos.removeAll(central)
+        }
+
+        settingsEvaluated { settings ->
+            addMirror(settings.pluginManagement.repositories)
+            addMirror(settings.dependencyResolutionManagement.repositories)
+        }
+
+        allprojects {
+            buildscript { addMirror(repositories) }
+            repositories { addMirror(repositories) }
+        }
+        EOF
+
     - name: Generate APK via Gradle Directly
+      env:
+        GRADLE_OPTS: "-Dorg.gradle.internal.repository.max.tentatives=6 -Dorg.gradle.internal.repository.initial.backoff=5000"
       run: |
         cd build/android-build
         chmod +x gradlew
