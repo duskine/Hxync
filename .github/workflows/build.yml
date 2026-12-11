@@ -67,8 +67,8 @@ jobs:
           -S . \
           -B build
 
-    - name: Copy APK Dependencies (Workaround for QTBUG-133810)
-      run: cmake --build build --target qt_internal_android_arm64-v8a_hxync_copy_apk_dependencies
+    - name: Prepare APK Dependencies (Workaround for QTBUG-133810)
+      run: cmake --build build --target qt_internal_hxync_copy_apk_dependencies
       continue-on-error: true
 
     - name: Generate APK via Gradle
